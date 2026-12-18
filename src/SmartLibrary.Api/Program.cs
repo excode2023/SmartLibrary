@@ -1,4 +1,6 @@
 using Scalar.AspNetCore;
+using Microsoft.EntityFrameworkCore;
+using SmartLibrary.Api.Data;
 
 namespace SmartLibrary.Api
 {
@@ -7,12 +9,14 @@ namespace SmartLibrary.Api
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            var connectionString = builder.Configuration.GetConnectionString("SmartLibrary") ?? throw new InvalidOperationException("Falta la conexión ConnectionStrings:SmartLibrary."); 
+            builder.Services.AddDbContext<SmartLibraryDbContext>(Options => Options.UseNpgsql(connectionString));
 
             // Add services to the container.
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-
+            
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
